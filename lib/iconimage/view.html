@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Image Viewer</title>
+    <style>
+        body { font-family: sans-serif; background: #eee; }
+        .img-container { margin: 20px; border: 2px solid #ccc; display: inline-block; position: relative; }
+        img { max-height: 800px; display: block; }
+        .label { position: absolute; top: 0; left: 0; background: rgba(0,0,0,0.7); color: white; padding: 5px; }
+    </style>
+</head>
+<body>
+    <h1>Images in iconimage</h1>
+    <div id="gallery"></div>
+    <script>
+        const images = ["image copy 10.png", "image copy 11.png", "image copy 2.png", "image copy 3.png", "image copy 4.png", "image copy 5.png", "image copy 6.png", "image copy 7.png", "image copy 8.png", "image copy 9.png", "image copy.png", "image.png"];
+        const gallery = document.getElementById('gallery');
+        images.forEach(imgName => {
+            const div = document.createElement('div');
+            div.className = 'img-container';
+            div.innerHTML = `<div class="label">${imgName}</div><img src="${imgName}">`;
+            gallery.appendChild(div);
+        });
+    </script>
+</body>
+</html>
